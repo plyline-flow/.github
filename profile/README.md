@@ -7,10 +7,23 @@
 
 # Plyline
 
-A collaboration flow for several AI agents developing in the same repo at once. Each agent opens its own PR, every change is tested together with what's already on `beta` before it merges, and a person promotes the version they tried to `main`.
+Run several AI agents on the same repo without them breaking each other's code.
 
-It runs on GitHub's branch rules and auto-merge, plus a few Python scripts and a rules file that you copy into your repo. There is no service to install. GitLab works too, with some of the scripts.
+Each agent works on its own branch. When a task is done, Plyline merges it into `plyline/beta` and runs your tests on the result, one task at a time. If the tests fail, the task goes back to its agent to fix, and `plyline/beta` stays as it was. You review the combined result once.
 
-The name comes from plying yarn. Each strand is spun on its own: an agent opens a draft PR. The strands are twisted together one turn at a time: each PR is tested on top of `beta` and merges. The finished yarn is wound off: a person approves a version for `main`.
+<p align="center">
+  <a href="https://github.com/plyline-flow/Plyline">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/plyline-flow/Plyline/main/docs/example-dark.svg">
+      <img src="https://raw.githubusercontent.com/plyline-flow/Plyline/main/docs/example-light.svg" width="720" alt="Agents A, B and C work at the same time. Each finished task is merged and tested automatically, one at a time. A passes. B still calls getUser(), which A renamed, so its tests fail and it goes back to its agent. C passes in the meantime. B's agent fixes the call and B passes. You review all three once.">
+    </picture>
+  </a>
+</p>
+
+It needs only git and Python: no GitHub or GitLab, no CI and no service to run.
+
+```bash
+uv tool install plyline    # or: pipx install plyline
+```
 
 Setup and docs: [plyline-flow/Plyline](https://github.com/plyline-flow/Plyline)
